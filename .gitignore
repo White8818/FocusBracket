@@ -3,4 +3,5 @@
 /build
 /local.properties
 /*.iml
-/keystore.jks/tools/out
+/keystore.jks
+/tools/out
