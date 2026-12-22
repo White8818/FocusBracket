@@ -56,7 +56,7 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
         {
             if (--m_countdown > 0)
             {
-                m_tvMsg.setText(String.format("Starting in %d...", m_countdown));
+                m_tvMsg.setText(String.format("%d 秒后开始...", m_countdown));
                 m_handler.postDelayed(this, 1000);
             }
             else
@@ -77,7 +77,7 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
         }
     };
 
-    // Built-in images
+    // 内置图标资源
     private static final int p_16_dd_parts_rec_focuscontrol_near = 0x01080ddd;
     private static final int p_16_dd_parts_rec_focuscontrol_far = 0x010807f9;
 
@@ -132,7 +132,7 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
                 {
                     if (m_curFocus == m_focusQueue.getFirst())
                     {
-                        // Focused, take picture
+                        // 已对焦，拍照
                         Logger.info("Taking picture (FocusDriveListener)");
                         takePicture();
                     }
@@ -150,7 +150,7 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
     @Override
     public void onShutter(int i, CameraEx cameraEx)
     {
-        // i: 0 = success, 1 = canceled, 2 = error
+        // i：0 = 成功，1 = 取消，2 = 错误
         Logger.info("onShutter (i " + i + ")");
         m_camera.cancelTakePicture();
         if (i == 0)
@@ -158,14 +158,14 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
             m_focusQueue.removeFirst();
             if (m_focusQueue.isEmpty())
             {
-                m_tvMsg.setText("\uE013 Done!");
+                m_tvMsg.setText("\uE013 完成！");
                 m_tvMsg.setVisibility(View.VISIBLE);
-                m_tvInstructions.setText("Press \uE04C to start over...");
+                m_tvInstructions.setText("按 \uE04C 重新开始...");
                 m_tvInstructions.setVisibility(View.VISIBLE);
             }
             else
             {
-                // Move to next focus position
+                // 移动到下一个对焦位置
                 startFocusing();
             }
         }
@@ -202,7 +202,7 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
                 speed = 1;
             Logger.info("Starting focus drive (speed " + speed + ")");
             m_camera.startOneShotFocusDrive(m_curFocus < nextFocus ? CameraEx.FOCUS_DRIVE_DIRECTION_FAR : CameraEx.FOCUS_DRIVE_DIRECTION_NEAR, speed);
-            // startOneShotFocusDrive won't always trigger our FocusDriveListener
+            // startOneShotFocusDrive 不一定会触发 FocusDriveListener
             m_handler.postDelayed(m_checkFocusRunnable, 50);
         }
     }
@@ -210,9 +210,9 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
     private void startFocusing()
     {
         m_waitingForFocus = true;
-        m_tvMsg.setText("Focusing...");
+        m_tvMsg.setText("正在对焦...");
         m_tvMsg.setVisibility(View.VISIBLE);
-        m_tvInstructions.setText(String.format("%d remaining", m_focusQueue.size()));
+        m_tvInstructions.setText(String.format("剩余 %d 张", m_focusQueue.size()));
         m_tvInstructions.setVisibility(View.VISIBLE);
         focus();
     }
@@ -265,26 +265,26 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
                 m_lFocusScale.setVisibility(View.VISIBLE);
                 m_focusScaleView.setMinPosition(0);
                 m_tvInstructions.setVisibility(View.VISIBLE);
-                m_tvInstructions.setText("Set minimum focus distance, \uE04C to confirm");
+                m_tvInstructions.setText("将焦点调至最近处，按 \uE04C 确认");
                 break;
             case setMax:
-                m_tvInstructions.setText("Set maximum focus distance, \uE04C to confirm");
+                m_tvInstructions.setText("将焦点调至最远处，按 \uE04C 确认");
                 break;
             case setNumPics:
-                m_tvInstructions.setText("Use dial to select number of pictures, \uE04C to confirm");
+                m_tvInstructions.setText("转动拨轮选择拍摄张数，按 \uE04C 确认");
                 m_tvMsg.setVisibility(View.VISIBLE);
                 m_lFocusScale.setVisibility(View.GONE);
                 break;
             case shoot:
                 m_tvMsg.setVisibility(View.VISIBLE);
-                m_tvMsg.setText(String.format("Starting in %d...", m_countdown));
+                m_tvMsg.setText(String.format("%d 秒后开始...", m_countdown));
                 m_tvInstructions.setVisibility(View.GONE);
                 break;
         }
     }
 
     /*
-        Sets camera default parameters (manual mode, single shooting, manual focus, picture review)
+        设置相机默认参数（手动模式、单张拍摄、手动对焦、照片回放）
      */
     private void setDefaults()
     {
@@ -297,8 +297,8 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
         m_camera.getNormalCamera().setParameters(params);
 
         /*
-            modifier.isFocusDriveSupported() returns false on ILCE-5100, focus drive is working anyway...
-            This is how SmartRemote checks for it:
+            在 ILCE-5100 上 modifier.isFocusDriveSupported() 返回 false，但对焦驱动实际可用...
+            SmartRemote 是这样检测的：
          */
         final String platformVersion = ScalarProperties.getString(ScalarProperties.PROP_VERSION_PLATFORM);
         if (platformVersion != null)
@@ -310,12 +310,12 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
                 {
                     m_state = State.error;
                     m_tvMsg.setVisibility(View.VISIBLE);
-                    m_tvMsg.setText("ERROR: Focus drive not supported");
+                    m_tvMsg.setText("错误：相机不支持对焦驱动");
                 }
             }
         }
 
-        // Disable picture review
+        // 关闭照片回放
         m_pictureReviewTime = m_autoReviewControl.getPictureReviewTime();
         m_autoReviewControl.setPictureReviewTime(0);
     }
@@ -382,7 +382,7 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
     @Override
     protected boolean onEnterKeyDown()
     {
-        // Don't use onEnterKeyUp - we sometimes get an onEnterKeyUp event when launching the app
+        // 不要使用 onEnterKeyUp —— 启动应用时有时会收到 onEnterKeyUp 事件
         switch (m_state)
         {
             case setMin:
