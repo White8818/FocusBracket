@@ -14,7 +14,7 @@
 * 启动「对焦包围」，按屏幕提示操作：
   1. 将焦点调至最近处，按确认键（屏幕上的 ↵ 图标）确认；
   2. 将焦点调至最远处，按确认键确认；
-  3. 转动拨轮选择拍摄张数，按确认键确认；
+  3. 转动拨轮旋转屏幕上的张数转盘选择拍摄张数（当前项停在正上方指针处并高亮，中央大字显示张数），按确认键确认；
   4. 5 秒倒计时结束后自动逐点移动焦点并拍摄，屏幕会显示当前剩余张数；
   5. 拍完显示「完成！」，按确认键可重新开始；拍摄过程中按确认键可中止。
 * 按删除（垃圾桶）/ MENU 键退出应用。
@@ -28,7 +28,7 @@
 | 应用名 / 标题（`strings.xml`） | FocusBracket | 对焦包围 |
 | 最近对焦提示 | Set minimum focus distance, ⏎ to confirm | 将焦点调至最近处，按 ⏎ 确认 |
 | 最远对焦提示 | Set maximum focus distance, ⏎ to confirm | 将焦点调至最远处，按 ⏎ 确认 |
-| 张数选择提示 | Use dial to select number of pictures, ⏎ to confirm | 转动拨轮选择拍摄张数，按 ⏎ 确认 |
+| 张数选择提示 | Use dial to select number of pictures, ⏎ to confirm | 转动拨轮旋转转盘选择拍摄张数，按 ⏎ 确认 |
 | 倒计时 | Starting in %d... | %d 秒后开始... |
 | 对焦中 | Focusing... | 正在对焦... |
 | 剩余张数 | %d remaining | 剩余 %d 张 |
@@ -53,4 +53,7 @@ export JAVA_HOME=<JDK 17 路径>
 * `app/src/main/res/values/strings.xml`：应用名与标题改为「对焦包围」
 * `app/src/main/java/com/obsidium/focusbracket/FocusActivity.java`：全部界面提示汉化、注释翻译
 * `build.gradle`、`app/build.gradle`、`gradle/wrapper/*`：构建工具链升级
+* `app/src/main/java/com/obsidium/focusbracket/CountDialView.java`：新增张数「转盘」视图（圆周排布候选张数、指针高亮当前项、切换时平滑旋转）
+* `app/src/main/res/layout/activity_focus.xml`：加入转盘视图
+* `app/src/main/res/drawable-*/icon.png`：与手机端「对焦合成」同款图标（5 个密度）
 * `README.md`：本说明
