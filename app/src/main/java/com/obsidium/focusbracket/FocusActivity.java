@@ -271,7 +271,7 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
                 m_tvInstructions.setText("将焦点调至最远处，按 \uE04C 确认");
                 break;
             case setNumPics:
-                m_tvInstructions.setText("转动拨轮选择拍摄张数，按 \uE04C 确认");
+                m_tvInstructions.setText("转动控制转盘选择拍摄张数，按 \uE04C 确认");
                 m_tvMsg.setVisibility(View.VISIBLE);
                 m_lFocusScale.setVisibility(View.GONE);
                 break;
@@ -353,24 +353,55 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
         initControlsFromState();
     }
 
+    /** 调整候选张数的下标，delta 为 +1 / -1；只在选张数阶段生效。 */
+    private void changePictureCount(int delta)
+    {
+        if (m_state != State.setNumPics || m_pictureCounts == null)
+            return;
+        final int index = m_pictureCountIndex + delta;
+        if (index < 0 || index >= m_pictureCounts.size())
+            return;
+        m_pictureCountIndex = index;
+        updatePictureCountMsg();
+    }
+
+    // 上拨轮（机身顶部蓝圈拨轮）：不再用于调整张数
     @Override
     protected boolean onUpperDialChanged(int value)
     {
+        return true;
+    }
+
+    // 控制转盘（机身背面红圈转盘）：转动时调整拍摄张数
+    @Override
+    protected boolean onLowerDialChanged(int value)
+    {
+        if (m_state == State.setNumPics)
+            changePictureCount(value < 0 ? -1 : 1);
+        return true;
+    }
+
+    // 兜底：控制转盘在某些固件上若被上报为上下方向键，同样可以调整张数
+    @Override
+    protected boolean onUpKeyDown()
+    {
         if (m_state == State.setNumPics)
         {
-            if (value < 0)
-            {
-                if (m_pictureCountIndex > 0)
-                    --m_pictureCountIndex;
-            }
-            else
-            {
-                if (m_pictureCountIndex < m_pictureCounts.size() - 1)
-                    ++m_pictureCountIndex;
-            }
-            updatePictureCountMsg();
+            changePictureCount(1);
+            return true;
         }
-        return true;
+        return super.onUpKeyDown();
+    }
+
+    @Override
+    protected boolean onDownKeyDown()
+    {
+        if (m_state == State.setNumPics)
+        {
+            changePictureCount(-1);
+            return true;
+        }
+        return super.onDownKeyDown();
     }
 
 
