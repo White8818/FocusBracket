@@ -30,7 +30,6 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
     private Handler             m_handler = new Handler();
 
     private FocusScaleView      m_focusScaleView;
-    private CountDialView       m_dialView;
     private LinearLayout        m_lFocusScale;
     private TextView            m_tvMsg;
     private TextView            m_tvInstructions;
@@ -96,7 +95,6 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
         m_surfaceHolder.setType(SurfaceHolder.SURFACE_TYPE_PUSH_BUFFERS);
 
         m_focusScaleView = (FocusScaleView)findViewById(R.id.vFocusScale);
-        m_dialView = (CountDialView)findViewById(R.id.vCountDial);
 
         m_lFocusScale = (LinearLayout)findViewById(R.id.lFocusScale);
 
@@ -256,12 +254,10 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
     private void updatePictureCountMsg()
     {
         m_tvMsg.setText(String.valueOf(m_pictureCounts.get(m_pictureCountIndex)));
-        m_dialView.setItems(m_pictureCounts, m_pictureCountIndex);
     }
 
     private void initControlsFromState()
     {
-        m_dialView.setVisibility(View.GONE);
         switch (m_state)
         {
             case setMin:
@@ -275,9 +271,8 @@ public class FocusActivity extends BaseActivity implements SurfaceHolder.Callbac
                 m_tvInstructions.setText("将焦点调至最远处，按 \uE04C 确认");
                 break;
             case setNumPics:
-                m_tvInstructions.setText("转动拨轮旋转转盘选择拍摄张数，按 \uE04C 确认");
-                m_tvMsg.setVisibility(View.GONE);
-                m_dialView.setVisibility(View.VISIBLE);
+                m_tvInstructions.setText("转动拨轮选择拍摄张数，按 \uE04C 确认");
+                m_tvMsg.setVisibility(View.VISIBLE);
                 m_lFocusScale.setVisibility(View.GONE);
                 break;
             case shoot:

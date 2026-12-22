@@ -75,11 +75,4 @@
 
     </LinearLayout>
 
-    <com.obsidium.focusbracket.CountDialView
-        android:id="@+id/vCountDial"
-        android:layout_width="200dp"
-        android:layout_height="200dp"
-        android:layout_centerInParent="true"
-        android:visibility="gone"/>
-
 </RelativeLayout>
